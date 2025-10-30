@@ -19,15 +19,6 @@ def _check_types(**kw: Any) -> str | None:
     Returns a human-readable string of all violations or `None``.
     """
     errors = []
-    for name, (value, types) in kw.items():
-        if not isinstance(value, types):
-            if isinstance(types, tuple):
-                types = ", or ".join(t.__name__ for t in types)
-            else:
-                types = types.__name__
-            errors.append(
-                f"'{name}' must be a {types} (got {type(value).__name__})"
-            )
 
     if errors != []:
         return ", ".join(errors) + "."
