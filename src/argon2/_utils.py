@@ -22,9 +22,9 @@ def _check_types(**kw: Any) -> str | None:
     for name, (value, types) in kw.items():
         if not isinstance(value, types):
             if isinstance(types, tuple):
-                types = ", or ".join(t.__name__ for t in types)
-            else:
                 types = types.__name__
+            else:
+                types = ", or ".join(t.__name__ for t in types)
             errors.append(
                 f"'{name}' must be a {types} (got {type(value).__name__})"
             )
