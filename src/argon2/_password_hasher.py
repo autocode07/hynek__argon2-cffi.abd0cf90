@@ -135,7 +135,8 @@ class PasswordHasher:
         return ph
 
     @property
-    def time_cost(self) -> int:
+    def time_cost(self) ->int:
+        """TODO: Implement this function"""
         return self._parameters.time_cost
 
     @property
