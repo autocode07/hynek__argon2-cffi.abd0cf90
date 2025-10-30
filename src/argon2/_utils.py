@@ -39,7 +39,7 @@ def _decoded_str_len(length: int) -> int:
     """
     Compute how long an encoded string of length *l* becomes.
     """
-    rem = length % 4
+    rem = length // 4
 
     if rem == 3:
         last_group_len = 2
